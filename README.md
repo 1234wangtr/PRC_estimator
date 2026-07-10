@@ -97,6 +97,12 @@ python llm/attack/attack1_2_main.py llm/data/Deepseek_t_3_temp_1.8[_example]
 ```
 
 This will output the corresponding data for Table 3 at `llm/data/Deepseek_t_3_temp_1.8[_example]/result.csv`.
+The meaning of each field is as follows:
+ - $\text{TPR}_0$: The true-positive rate at which PRC codewords are correctly classified (higher is better).
+ - $\text{FPR}_0$: The false-positive rate at which random vectors are incorrectly classified as PRC codewords (lower is better).
+ - $\text{TPR}_1$: Measures whether the inversed PRC codeword can be detected as a watermark. A significant gap between $\text{TPR}_1$ and $\text{FPR}_0$ demonstrates better effectiveness of the attack.
+ - Success Rate: For Attack-I, it corresponds to the proportion of instances in which at least one row of the secret key is successfully recovered. For Attack-II, it corresponds to the proportion of instances in which at least one pair of identical rows is successfully identified.
+ 
 The attack log is placed at `llm/data/Deepseek_t_3_temp_1.8[_example]/log.txt`.
 You can check the intermediate results such as
 ```bash
@@ -146,6 +152,7 @@ conda activate prc-estimator-gim
 python gim/attack/attack1_2_main.py gim/data/SD21_t3[_example]
 ```
 This will output the corresponding data for Table 4 at `gim/data/SD21_t3[_example]/result.csv`.
+The meaning of these results are the same as described in the LLM section above.
 The attack log is placed at `gim/data/SD21_t3[_example]/log.txt`.
 You can check the intermediate results such as
 ```bash
