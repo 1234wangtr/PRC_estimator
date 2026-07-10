@@ -190,12 +190,9 @@ import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument("work_dir", type=str, help="Directory containing JSON files")
-parser.add_argument("--verbose", action="store_true", help="Print detailed output")
-
 args = parser.parse_args()
 work_dir = args.work_dir
-if not args.verbose:
-    sys.stdout = open(os.devnull, "w")
+sys.stdout = open(os.path.join(work_dir, 'log.txt'), 'w')
 
 files = list(Path(work_dir).glob("*.json"))
 
@@ -216,15 +213,17 @@ for i, file_path in enumerate(tqdm(files), start=1):
 
 
 tot = len(files)
-TPR_0 = safe_div(all_msg_succ4, all_msg_tot4)
-TPR_1 = safe_div(all_inv_succ4, all_inv_tot4)
-FPR_0 = safe_div(all_key_plain_detect, all_key_plain_tot)
+ATTACK1_TPR_0 = safe_div(all_msg_succ4, all_msg_tot4)
+ATTACK1_TPR_1 = safe_div(all_inv_succ4, all_inv_tot4)
+ATTACK1_FPR_0 = safe_div(all_key_plain_detect, all_key_plain_tot)
 
 
-TPR_0 = safe_div(all_msg_succ3, all_msg_tot3)
-TPR_1 = safe_div(all_inv_succ3, all_inv_tot3)
-FPR_0 = safe_div(all_dup_plain_detect, all_dup_plain_tot)
+ATTACK2_TPR_0 = safe_div(all_msg_succ3, all_msg_tot3)
+ATTACK2_TPR_1 = safe_div(all_inv_succ3, all_inv_tot3)
+ATTACK2_FPR_0 = safe_div(all_dup_plain_detect, all_dup_plain_tot)
 with open(f"{work_dir}/result.csv", "w") as f:
     f.write("Attack,TPR_0,TPR_1,FPR_0,Success_Rate\n")
-    f.write(f"Attack I,{TPR_0},{TPR_1},{FPR_0},{safe_div(all_msg_succ4, tot)}\n")
-    f.write(f"Attack II,{TPR_0},{TPR_1},{FPR_0},{safe_div(all_msg_succ3, tot)}\n")
+    f.write(f"Attack I,{ATTACK1_TPR_0},{ATTACK1_TPR_1},{ATTACK1_FPR_0},{safe_div(all_msg_succ4, tot)}\n")
+    f.write(f"Attack II,{ATTACK2_TPR_0},{ATTACK2_TPR_1},{ATTACK2_FPR_0},{safe_div(all_msg_succ3, tot)}\n")
+    
+sys.stdout.close()
