@@ -173,14 +173,16 @@ import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument('work_dir', type=str, help='Directory containing JSON files')
+parser.add_argument('--t', type=int, help='t parameter for prc', default=3)
 args = parser.parse_args()
 work_dir = args.work_dir
+prc_t = args.t
 sys.stdout = open(os.path.join(work_dir, 'log.txt'), 'w')
 
 files = list(Path(work_dir).glob("*.json"))
 
 for i, file_path in enumerate(tqdm(files), start=1):
-    print_json_keys(file_path,t=3)
+    print_json_keys(file_path,t=prc_t)
     print(f"current_avg_err_num={error_num_tot / i}")
     print(f"===dup===")
     print(f"dup_num_tot={dup_num_tot}")

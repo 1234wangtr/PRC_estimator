@@ -93,7 +93,7 @@ The implementations of the Attack I and Attack II are provided in `llm/attack`.
 To run the attacks and reproduce Table 3, you can run the following scripts:
 ```bash
 conda activate prc-estimator-llm
-python llm/attack/attack1_2_main.py llm/data/Deepseek_t_3_temp_1.8[_example]
+python llm/attack/attack1_2_main.py --t 3 llm/data/Deepseek_t_3_temp_1.8[_example]
 ```
 
 This will output the corresponding data for Table 3 at `llm/data/Deepseek_t_3_temp_1.8[_example]/result.csv`.
@@ -149,7 +149,7 @@ The implementations of the Attack I and Attack II are provided in `gim/attack`.
 To run the attacks and reproduce Table 4, you can run the following scripts:
 ```bash
 conda activate prc-estimator-gim
-python gim/attack/attack1_2_main.py gim/data/SD21_t3[_example]
+python gim/attack/attack1_2_main.py --t 3 gim/data/SD21_t3[_example]
 ```
 This will output the corresponding data for Table 4 at `gim/data/SD21_t3[_example]/result.csv`.
 The meaning of these results are the same as described in the LLM section above.
