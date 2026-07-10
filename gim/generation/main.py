@@ -48,6 +48,8 @@ fpr = args.fpr
 prc_t = args.prc_t
 exp_id = f'{method}_num_{test_num}_steps_{args.inf_steps}_fpr_{fpr}_nowm_{nowm}'
 output_dir = f"gim/data/{model_id}_t{prc_t}"
+if inv_model_ids != [model_id]:
+    output_dir += f"_inv_{'_'.join(sorted(inv_model_ids))}"
 os.makedirs(output_dir, exist_ok=True)
 def save_keys_to_json(public_key: np.ndarray, secret_key: csr_matrix, otp: np.ndarray,
                       errors:list,prc_codewords: list, reverse_codes: list, detections: list,

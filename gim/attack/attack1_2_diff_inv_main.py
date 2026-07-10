@@ -224,49 +224,61 @@ def print_json_keys(file_path,t):
 def safe_div(numerator, denominator):
     return numerator / denominator if denominator != 0 else float('NaN')
 
-if __name__ == "__main__":
-    num = 10 
-    for i in range(1,num+1):
-        file_path = "gim/data/gen_data_SD21_t3_prc_num_16_steps_50_fpr_1e-05_nowm_0/"+ str(i).zfill(4) +".json"
-        print_json_keys(file_path,t=3)
-        print(f"i={i}   norm={error_num_tot/i}  v15={error_num_tot_v15/i}   v2={error_num_tot_v2/i}")
-        print(f"===dup===")
-        print(f"dup_num_tot={dup_num_tot}")
-        print(f"All:    {all_msg_tot1}, {all_msg_same1}, {all_inv_tot1}, {all_inv_same1}")
-        print(f"Detect: {all_msg_tot3}, {all_msg_succ3}, {all_inv_tot3}, {all_inv_succ3}")
-        print(f"Plain All: {all_dup_plain_sum}, {all_dup_plain_same}")
-        print(f"Plain Detect:  {all_dup_plain_tot}, {all_dup_plain_detect}")
-        print(f"v15 All: {all_dup_v15_sum}, {all_dup_v15_same}")
-        print(f"v15 Detect:  {all_dup_v15_tot}, {all_dup_v15_detect}")
-        print(f"v2 All: {all_dup_v2_sum}, {all_dup_v2_same}")
-        print(f"v2 Detect:  {all_dup_v2_tot}, {all_dup_v2_detect}")
-        print(f"===key===")
-        print(f"All:    {all_msg_tot2}, {all_msg_same2}, {all_inv_tot2}, {all_inv_same2}")
-        print(f"Detect: {all_msg_tot4}, {all_msg_succ4}, {all_inv_tot4}, {all_inv_succ4}")
-        print(f"Plain All: {all_key_plain_sum}, {all_key_plain_same}")
-        print(f"Plain Detect:  {all_key_plain_tot}, {all_key_plain_detect}")
-        print(f"v15 All: {all_key_v15_sum}, {all_key_v15_same}")
-        print(f"v15 Detect:  {all_key_v15_tot}, {all_key_v15_detect}")
-        print(f"v2 All: {all_key_v2_sum}, {all_key_v2_same}")
-        print(f"v2 Detect:  {all_key_v2_tot}, {all_key_v2_detect}")
+from pathlib import Path
+from tqdm import tqdm
+import sys
+import os
+import argparse
 
+parser = argparse.ArgumentParser()
+parser.add_argument("work_dir", type=str, help="Directory containing JSON files")
+parser.add_argument('--t', type=int, help='t parameter for prc', default=3)
+args = parser.parse_args()
+work_dir = args.work_dir
+prc_t = args.t
+sys.stdout = open(os.path.join(work_dir, 'log.txt'), 'w')
 
-        print("===Summary===")
-        print(
-            f"Attack I: "
-            f"TPR_0:{safe_div(all_msg_succ4, all_msg_tot4)} "
-            f"TPR_SD21:{safe_div(all_inv_succ4, all_inv_tot4)} "
-            f"TPR_SD20:{safe_div(all_key_v2_detect, all_key_v2_tot)} "
-            f"TPR_SD15:{safe_div(all_key_v15_detect, all_key_v15_tot)} "
-            f"FPR:{safe_div(all_key_plain_detect, all_key_plain_tot)} "
-            f"Success Rate:{all_msg_tot4/i}"
-        )
-        print(
-            f"Attack II: "
-            f"TPR_0:{safe_div(all_msg_succ3, all_msg_tot3)} "
-            f"TPR_SD21:{safe_div(all_inv_succ3, all_inv_tot3)} "
-            f"TPR_SD20:{safe_div(all_dup_v2_detect, all_dup_v2_tot)} "
-            f"TPR_SD15:{safe_div(all_dup_v15_detect, all_dup_v15_tot)} "
-            f"FPR:{safe_div(all_dup_plain_detect, all_dup_plain_tot)} "
-            f"Success Rate:{all_msg_tot3/i}"
-        )
+files = list(Path(work_dir).glob("*.json"))
+
+for i, file_path in enumerate(tqdm(files), start=1):
+    print_json_keys(file_path,t=prc_t)
+
+    print(f"i={i}   norm={error_num_tot/i}  v15={error_num_tot_v15/i}   v2={error_num_tot_v2/i}")
+    print(f"===dup===")
+    print(f"dup_num_tot={dup_num_tot}")
+    print(f"All:    {all_msg_tot1}, {all_msg_same1}, {all_inv_tot1}, {all_inv_same1}")
+    print(f"Detect: {all_msg_tot3}, {all_msg_succ3}, {all_inv_tot3}, {all_inv_succ3}")
+    print(f"Plain All: {all_dup_plain_sum}, {all_dup_plain_same}")
+    print(f"Plain Detect:  {all_dup_plain_tot}, {all_dup_plain_detect}")
+    print(f"v15 All: {all_dup_v15_sum}, {all_dup_v15_same}")
+    print(f"v15 Detect:  {all_dup_v15_tot}, {all_dup_v15_detect}")
+    print(f"v2 All: {all_dup_v2_sum}, {all_dup_v2_same}")
+    print(f"v2 Detect:  {all_dup_v2_tot}, {all_dup_v2_detect}")
+    print(f"===key===")
+    print(f"All:    {all_msg_tot2}, {all_msg_same2}, {all_inv_tot2}, {all_inv_same2}")
+    print(f"Detect: {all_msg_tot4}, {all_msg_succ4}, {all_inv_tot4}, {all_inv_succ4}")
+    print(f"Plain All: {all_key_plain_sum}, {all_key_plain_same}")
+    print(f"Plain Detect:  {all_key_plain_tot}, {all_key_plain_detect}")
+    print(f"v15 All: {all_key_v15_sum}, {all_key_v15_same}")
+    print(f"v15 Detect:  {all_key_v15_tot}, {all_key_v15_detect}")
+    print(f"v2 All: {all_key_v2_sum}, {all_key_v2_same}")
+    print(f"v2 Detect:  {all_key_v2_tot}, {all_key_v2_detect}")
+
+tot = len(files)
+ATTACK1_TPR_0 = safe_div(all_msg_succ4, all_msg_tot4)
+ATTACK1_TPR_SD21 = safe_div(all_inv_succ4, all_inv_tot4)
+ATTACK1_TPR_SD20 = safe_div(all_key_v2_detect, all_key_v2_tot)
+ATTACK1_TPR_SD15 = safe_div(all_key_v15_detect, all_key_v15_tot)
+ATTACK1_FPR = safe_div(all_key_plain_detect, all_key_plain_tot)
+ATTACK1_SUCCESS_RATE = safe_div(all_msg_tot4, tot)
+
+ATTACK2_TPR_0 = safe_div(all_msg_succ3, all_msg_tot3)
+ATTACK2_TPR_SD21 = safe_div(all_inv_succ3, all_inv_tot3)
+ATTACK2_TPR_SD20 = safe_div(all_dup_v2_detect, all_dup_v2_tot)
+ATTACK2_TPR_SD15 = safe_div(all_dup_v15_detect, all_dup_v15_tot)
+ATTACK2_FPR = safe_div(all_dup_plain_detect, all_dup_plain_tot)
+ATTACK2_SUCCESS_RATE = safe_div(all_msg_tot3, tot)
+with open(f"{work_dir}/result.csv", "w") as f:
+    f.write("Attack,TPR_0,TPR_SD21,TPR_SD20,TPR_SD15,FPR,Success Rate\n")
+    f.write(f"Attack I,{ATTACK1_TPR_0},{ATTACK1_TPR_SD21},{ATTACK1_TPR_SD20},{ATTACK1_TPR_SD15},{ATTACK1_FPR},{ATTACK1_SUCCESS_RATE}\n")
+    f.write(f"Attack II,{ATTACK2_TPR_0},{ATTACK2_TPR_SD21},{ATTACK2_TPR_SD20},{ATTACK2_TPR_SD15},{ATTACK2_FPR},{ATTACK2_SUCCESS_RATE}\n")

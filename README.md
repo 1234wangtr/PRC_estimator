@@ -139,10 +139,16 @@ To generate the watermarked images, you can run the following scripts:
 ```bash
 conda activate prc-estimator-gim
 CUDA_VISIBLE_DEVICES=0 python gim/generation/main.py --gen_model_id SD21 --inv_model_ids SD21 --prc_t 3 --start 0 --end 10 # 16GB VRAM, 15 min/file * 10 files
-CUDA_VISIBLE_DEVICES=0 python gim/generation/main.py --gen_model_id SD21 --inv_model_ids SD15,SD2,SD21 --prc_t 4 --start 0 --end 10 # 16GB VRAM, 15 min/file * 10 files
 ```
 
 This will generate watermarked images and the associated PRC data in the `gim/data/<model_id>_t<prc_t>` directory.
+
+Moreover, you can also generate the watermarked images and invert them using different proxy models (Section D).
+```bash
+conda activate prc-estimator-gim
+CUDA_VISIBLE_DEVICES=0 python gim/generation/main.py --gen_model_id SD21 --inv_model_ids SD15,SD2,SD21 --prc_t 3 --start 0 --end 10 # 16GB VRAM, 15 min/file * 10 files
+```
+This will generate watermarked images and the associated PRC data in the `gim/data/<model_id>_t<prc_t>_inv_<inv_model_ids>` directory.
 
 #### Concrete Attacks (Section 6.3, Table 4, Table 8)
 The implementations of the Attack I and Attack II are provided in `gim/attack`.
@@ -165,11 +171,11 @@ grep "dup_dict" gim/data/SD21_t3[_example]/log.txt
 To reproduce Table 8, you can run the following scripts:
 ```bash
 conda activate prc-estimator-gim
-python gim/attack/attack1_2_diff_inv_main.py
+python gim/attack/attack1_2_diff_inv_main.py --t 3 gim/data/SD21_t3_inv_SD15_SD2_SD21
 ```
-This will output the corresponding data for Table 8 in the terminal.
+This will output the corresponding data for Table 8 at `gim/data/SD21_t3_inv_SD15_SD2_SD21/result.csv`, along with the logs placed at `gim/data/SD21_t3_inv_SD15_SD2_SD21/log.txt`.
 
-### Watermark Removal Content Quality Analysis (Added in Rebuttal)
+### Watermark Removal Content Quality Analysis
 Since Attack III requires significantly more computational resources, we directly extract imtermedia results of PRC and only test whether Attack III will degrade the image quality. The data extraction and watermark removal can be reproduced by running the following scripts:
 
 ```bash
