@@ -11,3 +11,6 @@ hf download Manojb/stable-diffusion-2-1-base --revision 0094d483a120f3f33dafbd18
 
 # Stable Diffusion Prompts (For GIM experiments)
 hf download Gustavosta/Stable-Diffusion-Prompts --repo-type dataset --revision d816d4a05cb89bde39dd99284c459801e1e7e69a --local-dir .models/Gustavosta/Stable-Diffusion-Prompts
+
+# download proxy models
+./setup/get_gim_ablation_models.sh

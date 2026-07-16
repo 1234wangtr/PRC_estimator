@@ -21,6 +21,7 @@ This artifact contains the code for both thoretical analysis of our attacks, alo
    ```bash
    cd prc-estimator
    unzip gim/data/SD21_t3.zip -d gim/data/SD21_t3_example
+   unzip gim/data/SD21_t3_inv_SD15_SD2_SD21.zip -d gim/data/SD21_t3_inv_SD15_SD2_SD21_example
    unzip llm/data/Deepseek_t_3_temp_1.8.zip -d llm/data/Deepseek_t_3_temp_1.8_example
    unzip llm/data/Deepseek_t_3_temp_all.zip -d llm/data
    ```
@@ -76,7 +77,7 @@ This will reproduce the following results:
 
 ### PRC Watermark for LLMs
 
-#### Watermarked Content Generation (Section 6.1)
+#### [Optional] Watermarked Content Generation (Section 6.1)
 
 To generate the watermarked texts, you can run the following scripts:
 ```bash
@@ -134,7 +135,7 @@ To reproduce Table 9, you can manually check the following JSON files:
 
 ### PRC Watermark for GIMs
 
-#### Watermarked Content Generation (Section 6.1)
+#### [Optional] Watermarked Content Generation (Section 6.1)
 To generate the watermarked images, you can run the following scripts:
 ```bash
 conda activate prc-estimator-gim
@@ -143,7 +144,7 @@ CUDA_VISIBLE_DEVICES=0 python gim/generation/main.py --gen_model_id SD21 --inv_m
 
 This will generate watermarked images and the associated PRC data in the `gim/data/<model_id>_t<prc_t>` directory.
 
-Moreover, you can also generate the watermarked images and invert them using different proxy models (Section D).
+Moreover, you can also generate the watermarked images and invert them using different proxy models (Section D, Table 8).
 ```bash
 conda activate prc-estimator-gim
 CUDA_VISIBLE_DEVICES=0 python gim/generation/main.py --gen_model_id SD21 --inv_model_ids SD15,SD2,SD21 --prc_t 3 --start 0 --end 10 # 16GB VRAM, 15 min/file * 10 files
@@ -171,9 +172,9 @@ grep "dup_dict" gim/data/SD21_t3[_example]/log.txt
 To reproduce Table 8, you can run the following scripts:
 ```bash
 conda activate prc-estimator-gim
-python gim/attack/attack1_2_diff_inv_main.py --t 3 gim/data/SD21_t3_inv_SD15_SD2_SD21
+python gim/attack/attack1_2_diff_inv_main.py --t 3 gim/data/SD21_t3_inv_SD15_SD2_SD21[_example]
 ```
-This will output the corresponding data for Table 8 at `gim/data/SD21_t3_inv_SD15_SD2_SD21/result.csv`, along with the logs placed at `gim/data/SD21_t3_inv_SD15_SD2_SD21/log.txt`.
+This will output the corresponding data for Table 8 at `gim/data/SD21_t3_inv_SD15_SD2_SD21[_example]/result.csv`, along with the logs placed at `gim/data/SD21_t3_inv_SD15_SD2_SD21[_example]/log.txt`.
 
 ### Watermark Removal Content Quality Analysis
 Since Attack III requires significantly more computational resources, we directly extract imtermedia results of PRC and only test whether Attack III will degrade the image quality. The data extraction and watermark removal can be reproduced by running the following scripts:
