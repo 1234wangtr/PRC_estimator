@@ -1,4 +1,4 @@
-# Cryptanalysis of  LDPC-Based Pseudorandom Error-Correcting Codes
+# Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes
 
 This is the official artifacts repository for the paper "Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes" (accepted by USENIX Security 2026 at Cycle 2 with Paper ID #1773).
 
@@ -8,8 +8,12 @@ Since PRCs are used for watermarking generative content, our attacks can be used
 This artifact contains the code for both thoretical analysis of our attacks, along with the attack against real-world PRC watermark schemes for Large Language Models (LLMs) and Generative Image Models (GIMs). We also provide the example data for reproducing the results in our paper.
 
 ## System Requirements
-- Software: an Linux-based environment with `conda`, `git`, and `unzip` installed.
-- Hardware: Generating PRC watermarked content requires a GPU with at least 80GB of VRAM. However, the attacks and result analysis can be reproduced on a CPU-only machine with the provided data artifacts.
+- Hardware: Generating PRC watermarked content requires a GPU with at least 80GB of VRAM (Ours: NVIDIA H20 with 141GB of VRAM), along with a CPU with moderate computational power (Ours: Intel XEON PLATINUM 8558P 2.70 GHz), 16GB RAM (Ours: 2TB), and 60GB free disk space. However, the main claims can be verified on a CPU-only machine with 5 GB of free disk space, given pre-generated data.
+- Software
+  - OS: an Linux-based environment with `git`, `bash`, and `unzip` installed. (Ours: Ubuntu 24.04.1, Kernel 6.17.0-29-generic)
+  - Python: 3.11, with `pip` installed and supports `conda` virtual environments. (Ours: 3.11.4 with Miniconda 25.3.1)
+  - NVIDIA Driver: 525.60.13+ to support CUDA 12.x. (Ours: 595.71.05, CUDA 12.1.105)
+  - Fonts: *Times New Roman* and *Droid Sans Fallback*. 
 
 
 ## Setup Instructions
@@ -22,6 +26,7 @@ This artifact contains the code for both thoretical analysis of our attacks, alo
    cd prc-estimator
    unzip gim/data/SD21_t3.zip -d gim/data/SD21_t3_example
    unzip gim/data/SD21_t3_inv_SD15_SD2_SD21.zip -d gim/data/SD21_t3_inv_SD15_SD2_SD21_example
+   unzip gim/data/attack3_SD21_t3.zip -d gim/data/attack3_SD21_t3_example
    unzip llm/data/Deepseek_t_3_temp_1.8.zip -d llm/data/Deepseek_t_3_temp_1.8_example
    unzip llm/data/Deepseek_t_3_temp_all.zip -d llm/data
    ```
@@ -45,6 +50,7 @@ This artifact contains the code for both thoretical analysis of our attacks, alo
    setup/get_gim_ablation_models.sh # For GIM ablation experiments
    setup/get_llm_ablation_models.sh # For LLM ablation experiments
    ```
+- Install fonts via `setup/get_fonts.sh`.
 
 ## Project Structure
 The artifacts are seperated into two main folders: `llm` for the LLM-based experiments and `gim` for the GIM-based experiments. Each folder is organized as follows:
