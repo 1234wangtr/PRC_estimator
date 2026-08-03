@@ -1,6 +1,6 @@
 # Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes
 
-[![DOI 10.5281/zenodo.20321793](https://zenodo.org/badge/DOI/10.5281/zenodo.20321793.svg)](https://doi.org/10.5281/zenodo.20321793)
+[![DOI 10.5281/zenodo.21771706](https://zenodo.org/badge/DOI/10.5281/zenodo.21771706.svg)](https://doi.org/10.5281/zenodo.21771706)
 
 This is the official artifacts repository for the paper "Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes" (accepted by USENIX Security 2026 at Cycle 2).
 
@@ -21,7 +21,7 @@ This artifact contains the code for both thoretical analysis of our attacks, alo
 
 
 ## Setup Instructions
-- Download the artifacts from [Zenodo](https://zenodo.org/records/20321793) or directly clone the repository from [GitHub](https://github.com/1234wangtr/PRC_estimator).
+- Download the artifacts from [Zenodo](https://zenodo.org/records/21771706) or directly clone the repository from [GitHub](https://github.com/1234wangtr/PRC_estimator).
   ```bash
   git clone https://github.com/1234wangtr/PRC_estimator
   ```
