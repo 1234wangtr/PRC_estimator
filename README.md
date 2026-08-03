@@ -1,6 +1,10 @@
 # Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes
 
-This is the official artifacts repository for the paper "Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes" (accepted by USENIX Security 2026 at Cycle 2 with Paper ID #1773).
+[![DOI 10.5281/zenodo.20321793](https://zenodo.org/badge/DOI/10.5281/zenodo.20321793.svg)](https://doi.org/10.5281/zenodo.20321793)
+
+This is the official artifacts repository for the paper "Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes" (accepted by USENIX Security 2026 at Cycle 2).
+
+> 🏅Artifact Badges: Available, Functional, Reproduced
 
 In this paper, we analyze the security of pseudorandom error-correcting codes (PRCs), and propose three attacks against their undetectability and robustness properties.
 Since PRCs are used for watermarking generative content, our attacks can be used to detect and remove those watermarks, revealing the concrete security limits of PRCs in real-world watermarking applications.
