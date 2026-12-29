@@ -50,6 +50,7 @@ import json
 
 
 eps = args.eps  
+eps = eps / 255 * 2
 os.makedirs(f"{work_dir}/inv_lat_{eps}", exist_ok=True)
 os.makedirs(f"{work_dir}/adv_img_{eps}", exist_ok=True)
 
